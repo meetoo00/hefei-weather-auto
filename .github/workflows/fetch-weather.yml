@@ -42,3 +42,17 @@ jobs:
           name: hefei-weather-csv
           # 需要保存的文件或文件夹路径
           path: output/
+
+          
+      # 发送邮件附件（使用GitHub Secrets存储邮箱配置）
+      - name: Send email with CSV
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.qq.com  # QQ邮箱的SMTP服务器，其他邮箱请修改
+          server_port: 465
+          username: ${{secrets.MAIL_USERNAME}}
+          password: ${{secrets.MAIL_PASSWORD}}
+          subject: 合肥天气日报 - ${{ github.event.repository.updated_at}}
+          to: 1193813575@qq.com  # 改成你的收件邮箱
+          from: GitHub Actions
+          attachments: output/*.csv
